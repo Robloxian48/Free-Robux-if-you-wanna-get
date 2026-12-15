@@ -1,4 +1,3 @@
-
 const express = require("express");
 const { Pool } = require("pg");
 
@@ -57,38 +56,5 @@ app.post("/api/register", async (req, res) => {
   } catch (error) {
     res.status(500).json({ error: "Server error." });
   }
-});
-
-app.get("/api/admin/users", async (req, res) => {
-  const key = req.headers["x-admin-key"];
-
-  if (!process.env.ADMIN_KEY ||
-      key !== process.env.ADMIN_KEY) {
-    return res.status(401).json({
-      error: "Access denied."
-    });
-  }
-
-  try {
-    const result = await pool.query(
-      "SELECT id, username, created_at FROM users ORDER BY id DESC"
-    );
-
-    res.json(result.rows);
-  } catch (error) {
-    res.status(500).json({ error: "Database error." });
-  }
-});
-
-const PORT = process.env.PORT || 3000;
-
-initializeDatabase()
-  .then(() => {
-    app.listen(PORT, () => {
-      console.log("TomAdmin server is running on " + PORT);
-    });
-  })
-  .catch(error => {
-    console.error("Database initialization failed:", error);
-    process.exit(1);
-  });
+}
+         
