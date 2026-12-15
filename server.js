@@ -25,7 +25,17 @@ async function initializeDatabase() {
 }
 
 app.get("/", (req, res) => {
-  res.sendFile(__dirname + "/public/index.html");
+  const fs = require("fs");
+  const filePath = path.join(__dirname, "index.html");
+
+  console.log("Looking for homepage:", filePath);
+  console.log("Homepage exists:", fs.existsSync(filePath));
+
+  if (!fs.existsSync(filePath)) {
+    return res.status(404).send("index.html is missing from server directory");
+  }
+
+  res.sendFile(filePath);
 });
 
 app.post("/api/register", async (req, res) => {
